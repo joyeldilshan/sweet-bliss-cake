@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Cake Shop 🎄</title>
+<style>
+/*  GLOBAL  */
+body {
+  background: linear-gradient(135deg, #ffefba, #ffffff);
+  background-size: 300% 300%;
+  animation: gradientMove 15s ease infinite;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  margin: 0;
+  color: #333;
+  position: relative;
+  overflow-x: hidden;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/*  SNOW  */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  z-index: 9999;
+  color: white;
+  user-select: none;
+  font-size: 1em;
+  pointer-events: none;
+  animation-name: fall;
+  animation-timing-function: linear;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) translateX(0); opacity: 1; }
+  100% { transform: translateY(100vh) translateX(50px); opacity: 0; }
+}
+
+/*  HEADER  */
+header {
+  background: linear-gradient(135deg, #b22222, #ff6347);
+  color: #fff;
+  padding: 24px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  border-bottom: 4px solid #ffd700;
+}
+
+/*  LOGOUT BUTTON  */
+.logout-btn {
+  position: absolute;
+  right: 20px;
+  top: 14px;
+  background: linear-gradient(135deg, #32cd32, #228b22);
+  border: none;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.3s ease;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.25);
+}
+
+.logout-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/*  CARD CONTAINER  */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 26px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+/*  TITLE  */
+h2 {
+  color: #b22222;
+  font-size: 28px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  margin-bottom: 10px;
+}
+
+/*  TABLE  */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+th {
+  background: linear-gradient(135deg, #32cd32, #228b22);
+  color: white;
+  padding: 12px;
+  font-size: 15px;
+}
+
+td {
+  background: rgba(255,255,255,0.9);
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #f3c4e0;
+}
+
+tr:hover td {
+  background: rgba(255, 240, 245, 0.8);
+}
+
+/*  BUTTONS  */
+.edit-btn, .delete-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.edit-btn { background: #228b22; }
+.delete-btn { background: #b22222; }
+
+.edit-btn:hover, .delete-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(0,0,0,0.3);
+}
+
+/*  INPUTS  */
+input, select {
+  width: 100%;
+  padding: 11px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: rgba(255,255,255,0.95);
+  transition: 0.25s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #b22222;
+  box-shadow: 0 0 10px rgba(178,34,34,0.3);
+}
+
+/*  SAVE BUTTON  */
+.save-btn {
+  background: linear-gradient(135deg, #ff6347, #ffd700);
+  color: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  width: 100%;
+  transition: 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.save-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.3);
+}
+
+/*  CAKE IMAGE  */
+img.cake-img {
+  width: 90px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: 0.3s;
+  border: 2px solid #ff6347;
+}
+
+img.cake-img:hover {
+  transform: scale(1.15) rotate(2deg);
+}
+
+/*  DRAG & DROP ZONE  */
+.drop-zone {
+  border: 2px dashed #b22222;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 600;
+  background: rgba(255,255,255,0.9);
+  transition: 0.3s ease;
+}
+
+.drop-zone:hover { background: rgba(255,240,245,0.8); }
+.drop-zone.dragover { background: #ffefef; transform: scale(1.03); }
+
+/*  PREVIEW IMAGE  */
+.cake-preview {
+  width: 140px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2px solid #b22222;
+  display: block;
+  margin: 10px auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/*  MESSAGES  */
+.msg {
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.success { color: green; }
+.error { color: red; }
+
+/*  MOBILE  */
+@media (max-width: 600px) {
+  header { font-size: 22px; }
+  .logout-btn { position: static; margin-top: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+🎄 Cake Shop — Admin Dashboard
+<button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+<!-- USER MANAGEMENT -->
+<h2>User Management</h2>
+<div id="status" class="msg"></div>
+<table id="userTable">
+<thead>
+<tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Actions</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<div style="margin-top:18px">
+<h3 id="formTitle">➕ Add New User</h3>
+<form id="userForm">
+<input type="hidden" id="userId" />
+<label>Name</label>
+<input type="text" id="name" placeholder="Full name" required />
+<label>Email</label>
+<input type="email" id="email" placeholder="Email" required />
+<label>Phone</label>
+<input type="text" id="phone" placeholder="Phone" />
+<label>Password</label>
+<input type="password" id="password" placeholder="Password" />
+<label>Role</label>
+<select id="role" required>
+<option value="">Select Role</option>
+<option value="user">User</option>
+<option value="admin">Admin</option>
+</select>
+<button class="save-btn" type="submit">Save User</button>
+</form>
+<div id="formMsg" class="msg"></div>
+</div>
+
+<hr style="margin:40px 0">
+
+<!-- CAKE MANAGEMENT -->
+<h2>Cake Management</h2>
+<div id="cakeStatus" class="msg"></div>
+<table id="cakeTable">
+<thead>
+<tr><th>ID</th><th>Image</th><th>Name</th><th>Price</th><th>Actions</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<div style="margin-top:18px">
+<h3 id="cakeFormTitle">➕ Add New Cake</h3>
+<form id="cakeForm">
+<input type="hidden" id="cakeId" />
+<label>Name</label>
+<input type="text" id="cakeName" placeholder="Cake name" required />
+<label>Price</label>
+<input type="number" id="cakePrice" placeholder="Price" min="0" step="0.01" required />
+<label>Image</label>
+<div class="drop-zone" id="dropZone">Drag & drop image here or click to select</div>
+<input type="file" id="cakeImage" accept="image/*" style="display:none;">
+<img id="cakePreview" class="cake-preview" src="" alt="Image Preview" style="display:none;">
+<button class="save-btn" type="submit">Save Cake</button>
+</form>
+<div id="cakeFormMsg" class="msg"></div>
+</div>
+
+<hr style="margin:40px 0">
+
+<!-- SALES REPORT -->
+<div id="sales-report">
+  <h2>Sales Report</h2>
+  <p>Total Sales: £<span id="total-sales">0.00</span> | Total Orders: <span id="total-orders">0</span></p>
+  <table border="1" cellpadding="5" cellspacing="0" id="orders-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Cakes</th>
+        <th>Amount (£)</th>
+        <th>Status</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script>
+const USER_API = "http://localhost:8081/api/user";
+const CAKE_API = "http://localhost:8081/api/cake";
+const ORDER_API = "http://localhost:8081/api/orders";
+
+// SNOW EFFECT 
+function createSnowflake(){
+  const snow = document.createElement("div");
+  snow.className = "snowflake";
+  snow.style.left = Math.random() * window.innerWidth + "px";
+  snow.style.fontSize = (Math.random()*12+8) + "px";
+  snow.style.animationDuration = (Math.random()*5+5) + "s";
+  snow.textContent = "❄";
+  document.body.appendChild(snow);
+  setTimeout(()=>snow.remove(),10000);
+}
+setInterval(createSnowflake,200);
+
+//  UTILITIES 
+function setStatus(el,msg,isError=false){el.textContent=msg; el.className="msg "+(isError?"error":"success");}
+function requireAdmin(){const stored = localStorage.getItem("user");if(!stored) { window.location.href="login.html"; throw "Not logged in"; } const user = JSON.parse(stored); if(user.role!=="admin") { alert("Access denied"); window.location.href="login.html"; throw "Not admin"; }}
+async function apiFetch(base,path="", opts={}) {
+  const url = base + (path.startsWith("/") ? path : (path?"/"+path:""));
+  const headers = opts.headers||{};
+  if(!headers["Content-Type"] && opts.body && !(opts.body instanceof FormData)) headers["Content-Type"]="application/json";
+  const res = await fetch(url,{...opts,headers});
+  if(!res.ok){let txt = await res.text().catch(()=>{}), json=null; try{json=JSON.parse(txt);}catch(e){} throw new Error(json?.message || `${res.status} ${res.statusText}`);}
+  return (opts.headers && opts.headers['Content-Type']==='application/json') || !opts.body ? await res.json().catch(()=>null) : await res.text();
+}
+function logout(){localStorage.removeItem("user"); window.location.href="login.html";}
+
+//  USER MANAGEMENT 
+const statusEl = document.getElementById("status");
+const tableBody = document.querySelector("#userTable tbody");
+const form = document.getElementById("userForm");
+const formTitle = document.getElementById("formTitle");
+const formMsg = document.getElementById("formMsg");
+
+async function loadUsers(){
+  try{
+    setStatus(statusEl,"Loading users...");
+    const users = await apiFetch(USER_API);
+    tableBody.innerHTML="";
+    users.forEach(u=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML=`<td>${u.id}</td><td>${u.name}</td><td>${u.email}</td><td>${u.phone||"-"}</td><td>${u.role}</td>
+      <td>
+        <button class="edit-btn" onclick='startEdit(${u.id},"${u.name}","${u.email}","${u.phone||""}","${u.role}")'>Edit</button>
+        <button class="delete-btn" onclick='confirmDelete(${u.id})'>Delete</button>
+      </td>`;
+      tableBody.appendChild(tr);
+    });
+    setStatus(statusEl,`Loaded ${users.length} users`);
+  }catch(err){ console.error(err); setStatus(statusEl,"Failed to load users: "+err.message,true);}
+}
+
+window.startEdit=function(id,name,email,phone,role){
+  document.getElementById("userId").value=id;
+  document.getElementById("name").value=name;
+  document.getElementById("email").value=email;
+  document.getElementById("phone").value=phone;
+  document.getElementById("role").value=role;
+  document.getElementById("password").value="";
+  formTitle.textContent="✏️ Edit User";
+  setStatus(formMsg,"");
+};
+
+window.confirmDelete=function(id){if(confirm("Delete this user?")) deleteUser(id);}
+async function deleteUser(id){
+  try{await apiFetch(USER_API,"/"+id,{method:"DELETE"}); setStatus(formMsg,"User deleted"); await loadUsers();}
+  catch(err){ console.error(err); setStatus(formMsg,"Delete failed: "+err.message,true);}
+}
+
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const id=document.getElementById("userId").value;
+  const payload={
+    name: document.getElementById("name").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    role: document.getElementById("role").value
+  };
+  const pwd=document.getElementById("password").value;
+  if(pwd) payload.password=pwd;
+  try{
+    if(id) await apiFetch(USER_API,"/"+id,{method:"PUT",body:JSON.stringify(payload)});
+    else await apiFetch(USER_API,"/register",{method:"POST",body:JSON.stringify(payload)});
+    setStatus(formMsg,id?"User updated":"User created");
+    form.reset(); formTitle.textContent="➕ Add New User"; await loadUsers();
+  }catch(err){ console.error(err); setStatus(formMsg,"Save failed: "+err.message,true);}
+});
+
+//  CAKE MANAGEMENT 
+const cakeTable = document.querySelector("#cakeTable tbody");
+const cakeForm = document.getElementById("cakeForm");
+const cakeFormTitle = document.getElementById("cakeFormTitle");
+const cakeFormMsg = document.getElementById("cakeFormMsg");
+const cakeStatus = document.getElementById("cakeStatus");
+const dropZone = document.getElementById("dropZone");
+const cakeInput = document.getElementById("cakeImage");
+const cakePreview = document.getElementById("cakePreview");
+
+async function loadCakes(){
+  try{
+    setStatus(cakeStatus,"Loading cakes...");
+    const cakes = await apiFetch(CAKE_API);
+    cakeTable.innerHTML="";
+    cakes.forEach(c=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML=`<td>${c.id}</td>
+        <td>${c.image ? `<img class="cake-img" src="${c.image}" />` : "-"}</td>
+        <td>${c.name}</td>
+        <td>£${Number(c.price).toFixed(2)}</td>
+        <td>
+          <button class="edit-btn" onclick='startCakeEdit(${c.id},"${c.name}",${c.price})'>Edit</button>
+          <button class="delete-btn" onclick='confirmCakeDelete(${c.id})'>Delete</button>
+        </td>`;
+      cakeTable.appendChild(tr);
+    });
+    setStatus(cakeStatus,`Loaded ${cakes.length} cakes`);
+  }catch(err){ console.error(err); setStatus(cakeStatus,"Failed to load cakes: "+err.message,true);}
+}
+
+window.startCakeEdit=function(id,name,price){
+  document.getElementById("cakeId").value=id;
+  document.getElementById("cakeName").value=name;
+  document.getElementById("cakePrice").value=price;
+  cakeInput.value=""; cakePreview.style.display="none";
+  cakeFormTitle.textContent="✏️ Edit Cake";
+  setStatus(cakeFormMsg,"");
+};
+
+window.confirmCakeDelete=function(id){if(confirm("Delete this cake?")) deleteCake(id);}
+async function deleteCake(id){
+  try{await apiFetch(CAKE_API,"/"+id,{method:"DELETE"}); setStatus(cakeFormMsg,"Cake deleted"); await loadCakes();}
+  catch(err){ console.error(err); setStatus(cakeFormMsg,"Delete failed: "+err.message,true);}
+}
+
+// Drag & Drop + Preview
+dropZone.addEventListener("click",()=>cakeInput.click());
+dropZone.addEventListener("dragover", e=>{e.preventDefault(); dropZone.classList.add("dragover");});
+dropZone.addEventListener("dragleave",()=>dropZone.classList.remove("dragover"));
+dropZone.addEventListener("drop", e=>{ e.preventDefault(); dropZone.classList.remove("dragover");
+  if(e.dataTransfer.files.length>0){cakeInput.files=e.dataTransfer.files; showPreview(e.dataTransfer.files[0]); }
+});
+cakeInput.addEventListener("change", e=>{if(e.target.files[0]) showPreview(e.target.files[0]);});
+function showPreview(file){ const reader = new FileReader();
+  reader.onload = e=>{cakePreview.src=e.target.result; cakePreview.style.display="block";}
+  reader.readAsDataURL(file);
+}
+
+cakeForm.addEventListener("submit", async e=>{
+  e.preventDefault();
+  const id = document.getElementById("cakeId").value;
+  const formData = new FormData();
+  formData.append("name", document.getElementById("cakeName").value.trim());
+  formData.append("price", parseFloat(document.getElementById("cakePrice").value));
+  if(cakeInput.files[0]) formData.append("image", cakeInput.files[0]);
+  try{
+    if(id) await apiFetch(CAKE_API,"/"+id,{method:"PUT",body:formData});
+    else await apiFetch(CAKE_API,"",{method:"POST",body:formData});
+    setStatus(cakeFormMsg,id?"Cake updated":"Cake created");
+    cakeForm.reset(); cakePreview.style.display="none"; cakeFormTitle.textContent="➕ Add New Cake"; await loadCakes();
+  }catch(err){ console.error(err); setStatus(cakeFormMsg,"Save failed: "+err.message,true);}
+});
+
+//  SALES REPORT 
+async function fetchOrders() {
+  try {
+    const res = await fetch("http://localhost:8081/api/orders");
+    if(!res.ok) throw new Error("Failed to fetch orders");
+    const orders = await res.json();
+
+    const tbody = document.querySelector("#orders-table tbody");
+    tbody.innerHTML = "";
+
+    let totalSales = 0;
+    orders.forEach(order => {
+      totalSales += Number(order.amount);
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${order.id}</td>
+        <td>${order.customer_email}</td>
+        <td>${order.cake_name}</td>
+        <td>£${order.amount.toFixed(2)}</td>
+        <td>${order.status}</td>
+        <td>${new Date(order.created_at).toLocaleString()}</td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    document.getElementById("total-sales").textContent = totalSales.toFixed(2);
+    document.getElementById("total-orders").textContent = orders.length;
+  } catch(err){ console.error(err); }
+}
+
+// Refresh every 5 seconds
+fetchOrders();
+setInterval(fetchOrders, 5000);
+
+// INIT ALL
+requireAdmin();
+loadUsers();
+loadCakes();
+loadSales();
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cake Shop 🎄 | Christmas Special</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== BODY & GLOBAL ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #ffede5, #ffe0e0);
+  color: #333;
+  overflow-x: hidden;
+  perspective: 1000px;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(135deg, #b80000, #ff2e2e);
+  color: white;
+  padding: 25px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  position: relative;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  border-bottom: 4px solid #fff;
+}
+.home-btn, .cart-btn {
+  position: absolute;
+  top: 20px;
+  background: #0b6623;
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.home-btn { left: 20px; }
+.cart-btn { right: 20px; }
+.home-btn:hover, .cart-btn:hover { background: #228b22; }
+
+/* ===== CAKE GRID ===== */
+.container { width: 95%; max-width: 1200px; margin: 30px auto; }
+.cake-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 25px; }
+.cake-card { 
+  background: rgba(255,255,255,0.95); 
+  border-radius: 20px; 
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2); 
+  overflow: hidden; 
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+.cake-card:hover {
+  transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+.cake-card img { width: 100%; height: 180px; object-fit: cover; }
+.cake-info { padding: 15px; text-align: center; }
+.cake-info h3 { margin: 0; color: #0b6623; font-size: 20px; }
+.cake-info p { margin: 5px 0 15px 0; color: #333; font-size: 17px; }
+.buy-btn, .checkout-btn { 
+  background: linear-gradient(135deg, #0b6623, #228b22); 
+  color: white; border: none; padding: 12px 14px; 
+  border-radius: 25px; cursor: pointer; font-weight: bold; width: 100%; 
+}
+.buy-btn:hover { background: #32cd32; }
+
+/* ===== CART ===== */
+.cart { margin-top: 40px; padding: 20px; border-radius: 20px; background: #fff0f0; box-shadow: 0 5px 20px rgba(0,0,0,0.1); display:none; }
+.cart-items li { padding: 12px; background: #fff; border-radius: 12px; margin-bottom: 10px; }
+.remove-btn { background: #ff0000; padding: 5px 10px; border-radius: 12px; color: #fff; border: none; }
+
+/* ===== SNOW EFFECT ===== */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  z-index: 9999;
+  user-select: none;
+  pointer-events: none;
+  color: #fff;
+  font-size: 1em;
+  opacity: 0.8;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="home-btn" onclick="window.location.href='index.html'">🏠 Home</button>
+  🎄 Sweet Bliss Cake Shop - Christmas Special
+  <button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<div class="container">
+  <h2>Our Festive Cakes</h2>
+  <div class="cake-grid" id="cakeGrid"></div>
+
+  <div class="cart" id="cart">
+    <h3>Your Cart</h3>
+    <ul class="cart-items" id="cartItems"></ul>
+    <p>Total: £<span id="cartTotal">0.00</span></p>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+let cakes = [];
+let cart = [];
+const API_BASE = "http://localhost:8081/api/cake";
+
+async function fetchCakes() {
+  try {
+    const res = await fetch(API_BASE);
+    const data = await res.json();
+    cakes = data.map(c => ({ id:c.id, name:c.name, price: Number(c.price), img: c.image ? `http://localhost:8081${c.image}` : "image/default.jpg" }));
+    renderCakes();
+  } catch(e){ console.error(e); alert("Failed to load cakes"); }
+}
+
+function renderCakes() {
+  const grid = document.getElementById("cakeGrid");
+  grid.innerHTML="";
+  cakes.forEach(cake => {
+    const div = document.createElement("div");
+    div.className="cake-card";
+    div.innerHTML=`
+      <img src="${cake.img}" alt="${cake.name}">
+      <div class="cake-info">
+        <h3>${cake.name}</h3>
+        <p>£${cake.price.toFixed(2)}</p>
+        <button class="buy-btn" onclick="addToCart(${cake.id})">Add to Cart</button>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function addToCart(id){
+  const cake = cakes.find(c=>c.id===id);
+  cart.push(cake);
+  renderCart();
+}
+
+function removeFromCart(i){ cart.splice(i,1); renderCart(); }
+
+function renderCart(){
+  const cartItems = document.getElementById("cartItems");
+  const cartCount = document.getElementById("cartCount");
+  const cartTotal = document.getElementById("cartTotal");
+  cartItems.innerHTML="";
+  let total=0;
+  cart.forEach((item,i)=>{
+    total+=item.price;
+    const li=document.createElement("li");
+    li.innerHTML=`${item.name} — £${item.price.toFixed(2)} <button class="remove-btn" onclick="removeFromCart(${i})">Remove</button>`;
+    cartItems.appendChild(li);
+  });
+  cartCount.textContent = cart.length;
+  cartTotal.textContent = total.toFixed(2);
+}
+
+function toggleCart() {
+  const cartDiv = document.getElementById("cart");
+  cartDiv.style.display = cartDiv.style.display === "none" ? "block" : "none";
+}
+
+async function checkout() {
+  if(cart.length===0){ alert("Your cart is empty"); return; }
+
+  const total_price = cart.reduce((sum,item)=>sum+item.price,0);
+  const email = prompt("Enter your email to receive confirmation:");
+  if(!email){ alert("Email required"); return; }
+
+  const items_payload = cart.map(item=>({ name:item.name, price:item.price, quantity:1 }));
+
+  try {
+    const res = await fetch("http://localhost:8081/api/payment/create-checkout-session",{ 
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ items: items_payload, total_price, email })
+    });
+    const data = await res.json();
+    if(data.url){ window.location.href = data.url; }
+    else{ alert("Payment failed 😢"); console.error(data); }
+  } catch(err){ console.error(err); alert("Something went wrong"); }
+}
+
+fetchCakes();
+
+// ===== SNOW EFFECT =====
+const snowCount = 50;
+for(let i=0;i<snowCount;i++){
+  const snow = document.createElement("div");
+  snow.className = "snowflake";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * window.innerWidth + "px";
+  snow.style.fontSize = (10 + Math.random()*20) + "px";
+  snow.style.animationDuration = (5 + Math.random()*10) + "s";
+  snow.style.opacity = 0.3 + Math.random()*0.7;
+  document.body.appendChild(snow);
+}
+</script>
+</body>
+</html>

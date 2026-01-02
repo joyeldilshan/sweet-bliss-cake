@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Successful 🎉</title>
+<style>
+  body { font-family: Arial,sans-serif; text-align:center; margin-top:80px; background:#fff8f0; color:#333;}
+  .loader { width:60px; height:60px; border:8px solid #ddd; border-top-color:#4caf50; border-radius:50%; animation:spin 1s linear infinite; margin:20px auto;}
+  @keyframes spin { to { transform: rotate(360deg); } }
+  a { display:inline-block; margin-top:20px; text-decoration:none; background:#4caf50; color:white; padding:12px 24px; border-radius:8px; transition:0.3s ease;}
+  a:hover { background:#45a049; }
+</style>
+</head>
+<body>
+
+<h2>🎉 Payment Successful!</h2>
+<p>Processing your order, please wait...</p>
+<div class="loader"></div>
+
+<script>
+(async function(){
+  const params = new URLSearchParams(window.location.search);
+  const sessionId = params.get("session_id");
+
+  if(!sessionId){
+    document.body.innerHTML="<h2>❌ No session ID found.</h2>";
+    return;
+  }
+
+  try {
+    // Call API to save order in database
+    await fetch("http://localhost:8081/api/payment/save-order-session", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ sessionId })
+    });
+
+    document.body.innerHTML=`
+      <h2>🎂 Your Order Has Been Confirmed!</h2>
+      <p>Thank you for ordering from Sweet Bliss Cake Shop.</p>
+      <p>Your cakes are being prepared 🎄</p>
+      <a href="/">🏠 Return Home</a>
+    `;
+  } catch(err){
+    console.error(err);
+    document.body.innerHTML=`
+      <h2>❌ Something went wrong.</h2>
+      <p>Please check your email for confirmation.</p>
+      <a href="/">🏠 Return Home</a>
+    `;
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sweet Bliss Cake Shop 🍰 | Christmas Edition 🎄</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/*  GLOBAL */
+*{ margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+body{
+  background: linear-gradient(135deg,#ffe3f0,#ffd0e8,#ffeaf5,#ffd9ef);
+  background-size: 300% 300%;
+  animation: bgMove 10s ease infinite;
+  color:#4a235a;
+  overflow-x:hidden;
+  transition: margin-left 0.3s ease;
+}
+@keyframes bgMove { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+/*  SNOW  */
+.snowflake { position: fixed; top: -10px; color: white; font-size: 1em; user-select: none;
+animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite; pointer-events:none; }
+@keyframes fall {0%{ transform: translateY(-10vh); opacity:1; }100%{ transform: translateY(110vh); opacity:0.3; }}
+
+/*  HEADER  */
+header{
+  position:fixed; top:0; width:100%; padding:18px 45px;
+  background:rgba(255,255,255,0.25); backdrop-filter:blur(12px);
+  border-bottom:2px solid rgba(255,255,255,0.3);
+  display:flex; justify-content:space-between; align-items:center;
+  z-index:1000; box-shadow:0 6px 20px rgba(0,0,0,0.1);
+  animation: lights 2s infinite alternate;
+}
+@keyframes lights { 
+  0% { box-shadow:0 0 20px rgba(255,0,80,0.6); }
+  50% { box-shadow:0 0 20px rgba(0,180,60,0.6); }
+  100% { box-shadow:0 0 20px rgba(255,200,0,0.6); }
+}
+header h1{ color:#e91e63; font-weight:700; text-shadow:0 3px 10px rgba(255,0,130,0.4); }
+header nav a{ margin-left:25px; text-decoration:none; font-weight:600; color:#6a1b9a; transition:0.3s; }
+header nav a:hover{ color:#e91e63; text-shadow:0 0 10px #ff4fa7; transform:translateY(-2px); }
+
+/* SIDEBAR */
+#sidebar{
+  position: fixed; left:-250px; top:0; width:250px; height:100%; background:#8e1369;
+  padding-top:80px; transition:0.4s; z-index:1100;
+  box-shadow: 5px 0 30px rgba(0,0,0,0.3);
+}
+#sidebar.active{ left:0; }
+#sidebar a{
+  display:flex; align-items:center; padding:15px 25px; font-size:18px;
+  color:white; text-decoration:none; transition:0.3s; border-radius:10px; margin:5px 10px;
+}
+#sidebar a:hover{ background:#ff4fa7; transform:translateX(5px); }
+#sidebar a i{
+  margin-right:15px;
+  animation: iconBounce 2s infinite alternate;
+}
+@keyframes iconBounce{0%{transform:translateY(0);}100%{transform:translateY(-5px);}}
+
+/* Sidebar toggle button */
+#sidebarToggle{
+  font-size:28px; cursor:pointer; color:#e91e63;
+}
+
+/* HERO  */
+.hero{ padding-top:100px; text-align:center; padding-bottom:80px; }
+.hero h2{ font-size:48px; color:#ad1457; animation:fadeIn 1s ease; text-shadow:0 2px 10px rgba(255,0,120,0.3); }
+.hero p{ font-size:20px; margin-top:10px; color:#5c2d64; animation:fadeIn 1.5s ease; }
+.hero img{ margin-top:30px; width:350px; animation:float 3s infinite ease-in-out; filter:drop-shadow(0 20px 35px rgba(0,0,0,0.3)); }
+@keyframes float{0%{ transform:translateY(0);}50%{ transform:translateY(-20px);}100%{ transform:translateY(0);} }
+@keyframes fadeIn{0%{opacity:0; transform:translateY(20px);}100%{opacity:1; transform:translateY(0);} }
+.hero-btn{ margin-top:35px; padding:15px 40px; font-size:20px; font-weight:600; color:white; background:linear-gradient(135deg,#c8102e,#0a7b3a); border:none; border-radius:50px; cursor:pointer; box-shadow:0 10px 25px rgba(0,0,0,0.2); transition:0.3s; display:block; margin:auto;}
+.hero-btn:hover{ transform:scale(1.08); box-shadow:0 15px 45px rgba(0,0,0,0.4); }
+
+/* ABOUT IMAGE */
+.about-img {
+  width: 350px;
+  margin-top: 30px;
+  animation: float 3s infinite ease-in-out;
+  filter: drop-shadow(0 20px 35px rgba(0,0,0,0.3));
+  border-radius: 20px;
+  transition: 0.3s;
+}
+.about-img:hover {
+  transform: scale(1.05);
+}
+
+/* CAKES */
+.cakes{ max-width:1200px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:35px; padding:20px;}
+.cake-card{ background:white; border-radius:22px; overflow:hidden; box-shadow:0 15px 35px rgba(0,0,0,0.15); transition:0.5s;}
+.cake-card:hover{ transform:translateY(-15px); box-shadow:0 35px 60px rgba(0,0,0,0.25); }
+.cake-card img{ width:100%; height:200px; object-fit:cover; border-bottom:5px solid #ff80c1; }
+.cake-card .content{ padding:18px; }
+.cake-card h3{ color:#8e1369; margin-bottom:8px; }
+.cake-card p{ font-size:15px; color:#6d4c7d; }
+
+/* CONTACT + MAP  */
+.map-container{
+  width:100%;
+  max-width:900px;
+  height:350px;
+  margin:20px auto;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 40px rgba(0,0,0,0.3);
+  animation: fadeIn 1s ease;
+}
+
+/* FOOTER */
+footer{
+  margin-top:40px; padding:20px; background:#ffd6ea;
+  text-align:center; color:#a51c6c; font-weight:600;
+  box-shadow:0 -5px 20px green;
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+  header nav{ display:none; }
+  body.sidebar-open{ margin-left:250px; }
+}
+@media (max-width:480px){
+  .hero img{ width:260px; }
+  #sidebar{ width:200px; }
+  body.sidebar-open{ margin-left:200px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div id="sidebar">
+  <a href="#home"><i>🏠</i> Home</a>
+  <a href="#about"><i>🎄</i> About</a>
+  <a href="#menu"><i>🍰</i> Menu</a>
+  <a href="#contact"><i>📬</i> Contact</a>
+  <a href="register.html"><i>👤</i> My Account</a>
+</div>
+
+<!-- Header -->
+<header>
+  <span id="sidebarToggle">☰</span>
+  <h1>Sweet Bliss 🎄🍰</h1>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <h2>Christmas • Cakes • Happiness 🎅</h2>
+  <p>Celebrate Christmas with our sweetest creations.</p>
+  <img src="image/image04.png" alt="Hero cake">
+  <button class="hero-btn" onclick="window.location='login.html'">Order Christmas Cakes 🎄</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="padding:60px 20px; text-align:center; max-width:900px; margin:auto;">
+  <h2 style="color:#a51c6c; font-size:36px; margin-bottom:20px;">About Sweet Bliss 🎄</h2>
+  <p style="font-size:18px; color:#5c2d64; line-height:1.7;">
+    Welcome to <strong>Sweet Bliss Cake Shop</strong> — where every bite feels like the magic of Christmas!  
+    We specialize in freshly baked cakes made with love, premium ingredients, and a festive touch.
+  </p>
+
+  <img src="image/about.png" class="about-img" alt="About Cake">
+</section>
+
+<!-- MENU -->
+<h2 class="section-title" id="menu" style="text-align:center; margin-top:20px; color:#a51c6c;">Christmas Special Cakes 🎁</h2>
+<section class="cakes" id="cakeList"></section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding:60px 20px; text-align:center; max-width:1000px; margin:auto;">
+  <h2 style="color:#a51c6c; font-size:36px; margin-bottom:10px;">Contact Us 🎁</h2>
+  <p style="font-size:18px; color:#5c2d64;">Have questions? Want to place an order? Reach us anytime! 🎄💌</p>
+
+  <!-- NEW ADDRESS INFO  -->
+  <div style="margin-top:25px; font-size:20px; font-weight:600; color:#8e1369;">
+    📍 <strong>Our Cake Shop Address:</strong><br><br>
+    ⭐ Sweet Bliss Cake Shop <br>
+    ⭐ 125 High Street <br>
+    ⭐ Cardiff, CF10 1AD <br>
+    ⭐ United Kingdom <br><br>
+    📞 Phone: <strong>+44 756520619</strong><br>
+    📧 Email: <strong>sweetbliss@gmail.com</strong>
+  </div>
+
+  <!-- ⭐ NEW GOOGLE MAP ⭐ -->
+  <!-- ⭐ WORKING GOOGLE MAP ⭐ -->
+<div class="map-container" style="width:100%; height:350px; border-radius:15px; overflow:hidden;">
+  <iframe
+    width="100%"
+    height="100%"
+    style="border:0;"
+    loading="lazy"
+    allowfullscreen
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2519.26729929921!2d-3.179090284214608!3d51.48158187963143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486e1cb369f9e42f%3A0xee63dd48a83eecdd!2sCardiff%20City%20Centre!5e0!3m2!1sen!2suk!4v1700000000000">
+  </iframe>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>© 2025 Sweet Bliss Cake Shop | Merry Christmas 🎄✨</footer>
+
+<!-- SOUND -->
+<audio id="bellAudio" src="sounds/bell.mp3" preload="auto"></audio>
+
+<script>
+/* SNOW */
+function createSnowflakes(){
+  const snowflake = document.createElement("div");
+  snowflake.classList.add("snowflake");
+  snowflake.innerHTML = "❄";
+  snowflake.style.left = Math.random()*window.innerWidth+"px";
+  const dur = (Math.random()*4+4).toFixed(2);
+  snowflake.style.animationDuration = dur+"s";
+  snowflake.style.animationDelay = (Math.random()*2)+"s";
+  snowflake.style.fontSize = (Math.random()*18+8)+"px";
+  snowflake.style.opacity = (Math.random()*0.6+0.4).toString();
+  document.body.appendChild(snowflake);
+  setTimeout(()=>snowflake.remove(), (parseFloat(dur)+1)*1000);
+}
+setInterval(createSnowflakes, 180);
+
+/* CAKE LIST  */
+const cakes = [
+  { name:"Chocolate Dream", desc:"Rich moist chocolate layers.", img:"image/image10.png" },
+  { name:"Strawberry Heaven", desc:"Fresh strawberries & cream.", img:"image/strawberry cake.jpg" },
+  { name:"Vanilla Bliss", desc:"Classic vanilla perfection.", img:"image/image09.png" },
+  { name:"Red Velvet Queen", desc:"Smooth & luxurious delight.", img:"image/image13.png" }
+];
+const container=document.getElementById("cakeList");
+cakes.forEach(cake=>{
+  const card=document.createElement("div");
+  card.classList.add("cake-card");
+  card.innerHTML=`<img src="${cake.img}" alt="${cake.name}"><div class="content"><h3>${cake.name}</h3><p>${cake.desc}</p></div>`;
+  container.appendChild(card);
+});
+
+/* SIDEBAR  */
+const sidebar = document.getElementById("sidebar");
+const toggle = document.getElementById("sidebarToggle");
+const bell = document.getElementById("bellAudio");
+
+toggle.addEventListener("click", () => {
+  sidebar.classList.toggle("active");
+  document.body.classList.toggle("sidebar-open");
+  bell.play();
+});
+
+document.addEventListener("click", (e) => {
+  if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+    if (sidebar.classList.contains("active")) {
+      sidebar.classList.remove("active");
+      document.body.classList.remove("sidebar-open");
+      bell.play();
+    }
+  }
+});
+</script>
+
+</body>
+</html>

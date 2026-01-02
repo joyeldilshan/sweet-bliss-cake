@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sweet Bliss | Register 🎄</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/*  GLOBAL */
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+body {
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(145deg, #ffe4ec, #fce2f2);
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* 🎄 SNOW EFFECT */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: white;
+  font-size: 1em;
+  user-select:none;
+  pointer-events:none;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity:1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity:0.3; }
+}
+
+/*  CARD  */
+.card {
+  background: linear-gradient(145deg,#ffffff,#ffe6f0);
+  border-radius: 25px;
+  padding: 40px 30px;
+  width: 400px;
+  text-align:center;
+  box-shadow: 15px 15px 30px #d4c1e0, -15px -15px 30px #ffffff;
+  position: relative;
+  animation: floatCard 4s infinite ease-in-out;
+}
+@keyframes floatCard {
+  0%{ transform: translateY(0); }
+  50%{ transform: translateY(-10px); }
+  100%{ transform: translateY(0); }
+}
+
+h2 {
+  margin-bottom: 25px;
+  font-size:28px;
+  color:#b80000;
+  text-shadow: 1px 1px 5px #ffcccc;
+}
+
+/*  INPUTS  */
+input, select {
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border:none;
+  border-radius:12px;
+  background:#fff0f5;
+  box-shadow: inset 4px 4px 8px #ffb3d1, inset -4px -4px 8px #ffffff;
+  font-size:15px;
+  transition: all 0.2s ease;
+}
+input:focus, select:focus {
+  outline:none;
+  box-shadow: inset 2px 2px 5px #ffb3d1, inset -2px -2px 5px #ffffff;
+}
+
+/*  BUTTONS  */
+.btn {
+  margin-top:15px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:50px;
+  font-weight:bold;
+  font-size:16px;
+  cursor:pointer;
+  color:white;
+  background: linear-gradient(135deg, #ff4fa7, #e91e63);
+  box-shadow:0 8px 15px rgba(233,30,99,0.4);
+  transition:0.3s;
+}
+.btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow:0 15px 35px rgba(233,30,99,0.6);
+  background: linear-gradient(135deg, #ff6fbf, #e91e63);
+}
+
+/* Login button */
+.login-btn {
+  background: linear-gradient(135deg, #0b6623, #32cd32);
+  margin-top:10px;
+  box-shadow:0 8px 15px rgba(0,100,0,0.4);
+}
+.login-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow:0 15px 35px rgba(0,150,0,0.6);
+  background: linear-gradient(135deg, #228b22, #00ff7f);
+}
+
+/* HOME BUTTON  */
+.home-btn {
+  position:absolute;
+  top:15px;
+  left:15px;
+  padding:8px 16px;
+  background:#ff80c1;
+  border-radius:25px;
+  color:white;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+  box-shadow:0 5px 15px rgba(255,128,193,0.4);
+  transition:0.3s;
+}
+.home-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:0 10px 25px rgba(255,128,193,0.6);
+  background:#ff4fa7;
+}
+
+/*  LABEL */
+label {
+  display:block;
+  text-align:left;
+  margin-bottom:5px;
+  font-weight:600;
+  color:#b80000;
+}
+
+/* MESSAGE */
+#message {
+  margin-top:15px;
+  font-weight:600;
+  min-height:24px;
+}
+</style>
+</head>
+<body>
+
+<!-- Snow -->
+<script>
+function createSnowflakes() {
+  const snowflake = document.createElement("div");
+  snowflake.classList.add("snowflake");
+  snowflake.innerHTML = "❄";
+  snowflake.style.left = Math.random() * window.innerWidth + "px";
+  const dur = (Math.random()*4+4).toFixed(2);
+  snowflake.style.animationDuration = dur + "s";
+  snowflake.style.fontSize = (Math.random()*18+8) + "px";
+  snowflake.style.opacity = (Math.random()*0.6 +0.4).toString();
+  document.body.appendChild(snowflake);
+  setTimeout(() => snowflake.remove(), dur*1000);
+}
+setInterval(createSnowflakes, 180);
+</script>
+
+<div class="card">
+  <button class="home-btn" onclick="window.location.href='index.html'">🏠 Home</button>
+  <h2>🎄 Create Account</h2>
+
+  <form id="registerForm">
+    <input type="text" id="name" placeholder="Full Name" required/>
+    <input type="text" id="phone" placeholder="Phone Number" required/>
+    <input type="email" id="email" placeholder="Email" required/>
+    <input type="password" id="password" placeholder="Password (Min 8 chars, 1 number, 1 capital)" 
+           pattern="(?=.*\d)(?=.*[A-Z]).{8,}" 
+           title="Must contain at least one number, one uppercase letter, and be at least 8 characters long" required/>
+    <label for="role">Select Role:</label>
+    <select id="role" required>
+      <option value="">-- Select Role --</option>
+      <option value="user">User</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <button type="submit" class="btn">Register</button>
+  </form>
+
+  <button class="btn login-btn" onclick="window.location.href='login.html'">Login</button>
+  <p id="message"></p>
+</div>
+
+<script>
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const user = {
+    name: document.getElementById("name").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("password").value,
+    role: document.getElementById("role").value
+  };
+
+  try {
+    const res = await fetch("http://localhost:8081/api/user/register", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify(user)
+    });
+
+    const data = await res.json();
+
+    if(!res.ok){
+      message.textContent = "❌ " + data.message;
+      message.style.color="red";
+      return;
+    }
+
+    message.textContent = "✅ " + data.message + " Redirecting...";
+    message.style.color="green";
+
+    setTimeout(()=> window.location.href="login.html", 1500);
+
+  } catch(err){
+    console.error(err);
+    message.textContent = "❌ Failed to register. Try again.";
+    message.style.color="red";
+  }
+});
+</script>
+
+</body>
+</html>
